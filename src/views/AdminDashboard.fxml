@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane prefHeight="500.0" prefWidth="700.0" style="-fx-background-color: #ecf0f1;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AdminDashboardController">
+   <left>
+      <VBox spacing="15" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
+         <Label style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18;" text="Dashboard" />
+         <Label fx:id="totalUsersLabel" style="-fx-text-fill: #bdc3c7;" text="Active Sessions: 0" />
+         <Separator />
+         <Button onAction="#handleGlobalAlert" prefWidth="120" style="-fx-background-color: #f1c40f;" text="Global Alert" />
+         <Button onAction="#handleKickUser" prefWidth="120" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Kick User" />
+         <!-- ADD THESE NEW BUTTONS -->
+         <Button onAction="#handleBanUser" prefWidth="120" style="-fx-background-color: #8e44ad; -fx-text-fill: white;" text="Ban User" />
+         <Button onAction="#handleMuteUser" prefWidth="120" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="Mute/Unmute" />
+         <Button onAction="#handleSendPrivate" prefWidth="120" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Send Private" />
+         <Button onAction="#handleServerStats" prefWidth="120" style="-fx-background-color: #7f8c8d; -fx-text-fill: white;" text="Server Stats" />
+         <Button onAction="#handleRefresh" prefWidth="120" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" text="Refresh" />
+         <Button onAction="#handleClearLog" prefWidth="120" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="Clear Log" />
+         <Button onAction="#handleBroadcastMessage" prefWidth="120" style="-fx-background-color: #f39c12; -fx-text-fill: white;" text="Broadcast" />
+         <!-- ADD DEBUG BUTTONS -->
+         <Separator style="-fx-background-color: #7f8c8d; -fx-padding: 5 0 5 0;" />
+         <Label text="Debug Tools" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;" />
+         <Button onAction="#handleDebugTest" prefWidth="120" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" text="Debug Test" />
+         <Button onAction="#handleCheckConnection" prefWidth="120" style="-fx-background-color: #16a085; -fx-text-fill: white;" text="Check Connection" />
+         <Button onAction="#handleForceUserList" prefWidth="120" style="-fx-background-color: #c0392b; -fx-text-fill: white;" text="Force User List" />
+         <Button onAction="#handleSimulateServer" prefWidth="120" style="-fx-background-color: #8e44ad; -fx-text-fill: white;" text="Simulate Server" />
+         <!-- END OF DEBUG BUTTONS -->
+      </VBox>
+   </left>
+   <center>
+      <VBox spacing="10">
+         <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+         <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Connected Clients" />
+         <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+            <columns>
+               <TableColumn fx:id="colUsername" prefWidth="250" text="Username" />
+               <TableColumn fx:id="colStatus" prefWidth="150" text="Status" />
+            </columns>
+         </TableView>
+         <Label style="-fx-font-size: 14; -fx-font-weight: bold;" text="Server Live Feed" />
+         <TextArea fx:id="serverLog" editable="false" prefHeight="150" style="-fx-font-family: 'Courier New';" />
+      </VBox>
+   </center>
+</BorderPane>

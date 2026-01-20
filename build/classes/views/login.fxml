@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.LoginController"
+            style="-fx-background-color: linear-gradient(to bottom right, #3498db, #2c3e50);">
+
+    <center>
+        <VBox spacing="20" alignment="CENTER">
+            
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="💬 Chat Room" 
+                       style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                <Label fx:id="headerSubtitle" text="Welcome Back" 
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 14px;"/>
+            </VBox>
+            
+            <!-- Tab Selector -->
+            <HBox spacing="0" alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 25;">
+                <Button fx:id="loginTabButton" text="Login" onAction="#showLoginForm"
+                       style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-weight: bold; 
+                              -fx-padding: 10 30; -fx-background-radius: 25 0 0 25; -fx-border-width: 0;"/>
+                <Button fx:id="signupTabButton" text="Sign Up" onAction="#showSignupForm"
+                       style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; 
+                              -fx-padding: 10 30; -fx-background-radius: 0 25 25 0; -fx-border-width: 0;"/>
+            </HBox>
+            
+            <!-- Form Container -->
+            <VBox fx:id="formContainer" spacing="15" alignment="CENTER"
+                  style="-fx-background-color: white; -fx-background-radius: 10; 
+                         -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);"
+                  maxWidth="400">
+                
+                <!-- Status Message (moved to be more visible) -->
+                <Label fx:id="statusLabel" wrapText="true"
+                       style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-color: rgba(0,0,0,0.05); 
+                              -fx-background-radius: 5; -fx-alignment: center;" 
+                       maxWidth="380" minHeight="30"/>
+                
+                <!-- LOGIN FORM -->
+                <VBox fx:id="loginForm" spacing="15">
+                    <!-- Username/Email -->
+                    <VBox spacing="5">
+                        <Label text="Username or Email" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="usernameEmailField" promptText="Enter username or email" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Password -->
+                    <VBox spacing="5">
+                        <Label text="Password" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <PasswordField fx:id="passwordField" promptText="Enter password" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Server -->
+                    <VBox spacing="5">
+                        <Label text="Server" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="serverField" promptText="Server IP (localhost)" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Admin Login -->
+                    <VBox spacing="5">
+                        <CheckBox fx:id="adminCheckBox" text="Admin Login" 
+                                  style="-fx-text-fill: #2c3e50; -fx-font-size: 14px;"/>
+                    </VBox>
+                    
+                    <!-- Login Button -->
+                    <Button text="Login" onAction="#handleLogin" 
+                           style="-fx-background-color: #2ecc71; -fx-text-fill: white; 
+                                  -fx-font-size: 14px; -fx-padding: 10 30; -fx-background-radius: 5; 
+                                  -fx-font-weight: bold; -fx-cursor: hand;"
+                           maxWidth="200"/>
+                    
+                    <!-- Forgot Password -->
+                    <Button text="Forgot Password?" onAction="#handleForgotPassword" 
+                           style="-fx-background-color: transparent; -fx-text-fill: #7f8c8d; 
+                                  -fx-font-size: 12px; -fx-padding: 5; -fx-underline: true; 
+                                  -fx-cursor: hand;"/>
+                </VBox>
+                
+                <!-- SIGNUP FORM -->
+                <VBox fx:id="signupForm" spacing="15" visible="false" managed="false">
+                    <!-- Username -->
+                    <VBox spacing="5">
+                        <Label text="Username*" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="signupUsernameField" promptText="Enter username (3-20 chars)" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Full Name -->
+                    <VBox spacing="5">
+                        <Label text="Full Name" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="signupFullNameField" promptText="Enter your full name" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Email -->
+                    <VBox spacing="5">
+                        <Label text="Email*" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="signupEmailField" promptText="Enter email address" 
+                                   style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                          -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Password -->
+                    <VBox spacing="5">
+                        <Label text="Password*" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <PasswordField fx:id="signupPasswordField" promptText="Enter password (min 6 chars)" 
+                                      style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                             -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Confirm Password -->
+                    <VBox spacing="5">
+                        <Label text="Confirm Password*" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <PasswordField fx:id="signupConfirmPasswordField" promptText="Re-enter password" 
+                                      style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; 
+                                             -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </VBox>
+                    
+                    <!-- Signup Buttons -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="Clear" onAction="#handleClearSignup" 
+                               style="-fx-background-color: #95a5a6; -fx-text-fill: white; 
+                                      -fx-font-size: 14px; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+                        <Button text="Create Account" onAction="#handleSignup" 
+                               style="-fx-background-color: #2ecc71; -fx-text-fill: white; 
+                                      -fx-font-size: 14px; -fx-padding: 10 30; -fx-background-radius: 5; 
+                                      -fx-font-weight: bold;"/>
+                    </HBox>
+                    
+                    <!-- Requirements -->
+                    <VBox spacing="5" style="-fx-padding: 15; -fx-background-color: #f8f9fa; -fx-background-radius: 5;">
+                        <Label text="Requirements:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                        <Label text="• Username: 3-20 characters" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+                        <Label text="• Password: Minimum 6 characters" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+                        <Label text="• Email: Valid format required" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+                    </VBox>
+                </VBox>
+                
+            </VBox>
+            
+            <!-- Quick Info (only for login) -->
+            <VBox fx:id="quickInfo" spacing="5" style="-fx-padding: 15; -fx-background-color: rgba(255,255,255,0.1); 
+                                     -fx-background-radius: 5;" alignment="CENTER">
+                <Label text="Quick Info:" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 12px;"/>
+                <Label text="• Default server: localhost" 
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;"/>
+                <Label text="• Port: 12345" 
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;"/>
+                <Label text="• Admin: username 'Admin'" 
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;"/>
+            </VBox>
+            
+            <!-- Footer -->
+            <Label text="© 2024 Chat App" 
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px; -fx-padding: 10 0 0 0;"/>
+            
+        </VBox>
+    </center>
+</BorderPane>
